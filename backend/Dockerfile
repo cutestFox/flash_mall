@@ -13,7 +13,7 @@ COPY api/src api/src
 COPY core/src core/src
 COPY infra/src infra/src
 
-RUN mvn package -DskipTests -B
+    RUN mvn clean package -DskipTests -B
 
 FROM eclipse-temurin:21-jre-alpine
 

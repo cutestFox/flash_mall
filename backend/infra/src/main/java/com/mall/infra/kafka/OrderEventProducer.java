@@ -1,11 +1,11 @@
 package com.mall.infra.kafka;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true", matchIfMissing = true)
+@Profile("!lite")
 public class OrderEventProducer {
 
     private final KafkaTemplate<String, Object> kafkaTemplate;

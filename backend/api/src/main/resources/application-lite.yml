@@ -13,8 +13,4 @@ spring:
   kafka:
     bootstrap-servers: ""
 
-app:
-  redis:
-    enabled: false
-  kafka:
-    enabled: false
+

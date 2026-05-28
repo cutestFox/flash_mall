@@ -39,8 +39,4 @@ spring:
       properties:
         spring.json.trusted.packages: "*"
 
-app:
-  redis:
-    enabled: true
-  kafka:
-    enabled: true
+
