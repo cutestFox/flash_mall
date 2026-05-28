@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 jwt:
   secret: "mall-sso-secret-key-2026-must-be-at-least-256-bits-long-for-hs256"
