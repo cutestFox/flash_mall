@@ -3,17 +3,22 @@ package com.mall.infra.config;
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
 import org.redisson.config.Config;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@ConditionalOnProperty(name = "app.redis.enabled", havingValue = "true", matchIfMissing = true)
 public class RedissonConfig {
 
     @Bean
     public RedissonClient redissonClient() {
+        String addr = System.getenv().getOrDefault("REDIS_URL", "redis://redis:6379");
+        if (!addr.startsWith("redis://") && !addr.startsWith("rediss://")) {
+            addr = "redis://" + addr;
+        }
         Config config = new Config();
-        config.useSingleServer()
-                .setAddress("redis://redis:6379");
+        config.useSingleServer().setAddress(addr);
         return Redisson.create(config);
     }
 }

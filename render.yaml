@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: flash-mall-api
+    runtime: docker
+    repo: https://github.com/cutestFox/flash_mall
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/products
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: lite
+      - key: PGHOST
+        fromDatabase:
+          name: flash-mall-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: flash-mall-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: flash-mall-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: flash-mall-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: flash-mall-db
+          property: password
+
+databases:
+  - name: flash-mall-db
+    databaseName: mall
+    user: mall
+    plan: free
